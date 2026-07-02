@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Login - Codveda Auth{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card p-4">
+            <h2 class="text-center mb-4 fw-bold text-dark">Log In</h2>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <div class="d-grid mt-4">
+                    <button class="btn btn-dark btn-block" type="submit">Sign In</button>
+                </div>
+            </form>
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    Forgot Password? <a href="{% url 'password_reset' %}" class="text-decoration-none">Reset it here</a>
+                </small>
+            </div>
+            <hr>
+            <div class="text-center">
+                <small class="text-muted">
+                    Don't have an account? <a href="{% url 'register' %}" class="text-decoration-none fw-bold">Sign Up Now</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
